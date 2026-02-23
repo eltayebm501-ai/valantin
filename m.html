@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Question</title>
+<style>
+    body {
+        text-align:center;
+        font-family: 'Comic Sans MS', Arial, sans-serif;
+        margin:0;
+        padding:0;
+        height:100vh;
+        background-color:#ffe6e6;
+        overflow:hidden;
+    }
+
+    h1 {
+        color:#ff3366;
+        font-size:50px;
+        margin-top:50px;
+    }
+
+    button {
+        padding:15px 30px;
+        font-size:22px;
+        cursor:pointer;
+        position:absolute;
+        transition: all 0.2s ease;
+        border:none;
+        border-radius:10px;
+        background-color:#ff4d4d;
+        color:white;
+    }
+
+    /* قلب صغير متحرك */
+    .heart {
+        position:absolute;
+        width:20px;
+        height:20px;
+        background:red;
+        transform: rotate(-45deg);
+        animation: floatUp 5s linear infinite;
+    }
+    .heart::before, .heart::after {
+        content:'';
+        position:absolute;
+        width:20px;
+        height:20px;
+        background:red;
+        border-radius:50%;
+    }
+    .heart::before { top:-10px; left:0; }
+    .heart::after { left:10px; top:0; }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) rotate(-45deg); opacity:1; }
+        100% { transform: translateY(-800px) rotate(-45deg); opacity:0; }
+    }
+</style>
+</head>
+<body>
+
+<h1>Will you be my Valentine?</h1>
+<button onclick="alert('I love you! ❤️')" style="left:40%; top:50%;">Yes</button>
+<button id="noBtn" style="left:55%; top:50%;">No</button>
+
+<script>
+// زر No يتحرك صعب الضغط عليه
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 80);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// انشاء قلوب صغيرة تتحرك في الخلفية
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.bottom = '0px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+
+// إنشاء قلوب كل 300 مللي ثانية
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
